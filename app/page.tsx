@@ -53,7 +53,6 @@ export default function HomePage() {
 
         const data = (await res.json()) as EventItem[];
 
-        // category is still filtered client-side
         const finalData =
           category === ""
             ? data
