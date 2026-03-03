@@ -14,6 +14,7 @@ type EventItem = {
   category: string;
   price: string;
   description?: string;
+  imageUrl?: string;
 };
 
 type WeatherData = {
@@ -78,9 +79,20 @@ export default function EventDetailsClient({ eventId }: { eventId: string }) {
   return (
   <main className="container details-shell">
     <div className="details-card">
-      <div className="details-hero">
-        <span>{event.category}</span>
-      </div>
+      <div
+        className="details-hero"
+        style={
+          event.imageUrl
+            ? {
+              backgroundImage: `url(${event.imageUrl})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }
+            : undefined
+        }
+>
+  {!event.imageUrl ? <span>{event.category}</span> : null}
+</div>
 
       <div className="details-main">
         <div>

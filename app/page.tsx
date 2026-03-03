@@ -151,8 +151,18 @@ export default function HomePage() {
         <div className="event-grid">
           {events.map((event) => (
             <div key={event.id} className="event-card">
-              <div className="event-thumb">
-                <span>{event.category}</span>
+              <div
+                className="event-thumb"
+                style={
+                  event.imageUrl
+                    ? {
+                      backgroundImage: `url(${event.imageUrl})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }
+                    : undefined
+                }>
+                {!event.imageUrl ? <span>{event.category}</span> : null}
               </div>
 
               <div className="event-content">

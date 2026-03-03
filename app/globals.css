@@ -54,9 +54,8 @@ h3 {
 }
 
 .full-bleed {
-  width: min(1400px, calc(100vw - 40px));
+  width: calc(100vw - 40px);
   margin-left: calc(50% - 50vw + 20px);
-  margin-right: calc(50% - 50vw + 20px);
   margin-top: 18px;
 }
 
@@ -249,7 +248,7 @@ h3 {
 /* Event cards */
 .event-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: 14px;
   align-items: stretch;
 }
